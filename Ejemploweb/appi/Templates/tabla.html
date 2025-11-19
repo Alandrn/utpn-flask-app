@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+    <title>Contenido de {{ nombre }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #0078d7;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #0078d7;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h2>📄 Registros en la tabla: {{ nombre }}</h2>
+    {% if registros %}
+    <table>
+        <tr>
+        {% for col in columnas %}
+            <th>{{ col }}</th>
+        {% endfor %}
+        </tr>
+        {% for fila in registros %}
+        <tr>
+            {% for celda in fila %}
+            <td>{{ celda }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No hay registros en esta tabla.</p>
+    {% endif %}
+    <a href="{{ url_for('login') }}">🔙 Volver al inicio</a>
+</body>
+</html>

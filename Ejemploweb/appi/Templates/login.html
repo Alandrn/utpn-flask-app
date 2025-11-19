@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+    <title>Login BD UTPN</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="password"] {
+            padding: 8px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            padding: 8px 16px;
+            margin-left: 10px;
+            background-color: #0078d7;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #005a9e;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        ul li {
+            margin: 5px 0;
+        }
+        ul li a {
+            text-decoration: none;
+            color: #0078d7;
+        }
+        ul li a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h2>🔐 Ingrese contraseña de la BD</h2>
+    <form method="post">
+        <input type="password" name="password" placeholder="Contraseña" value="">
+        <input type="submit" value="Conectar">
+    </form>
+
+    {% if mensaje %}
+        <p class="{{ 'success' if '✅' in mensaje else 'error' }}">{{ mensaje }}</p>
+    {% endif %}
+
+    {% if tablas %}
+        <h3>📋 Tablas disponibles:</h3>
+        <ul>
+        {% for tabla in tablas %}
+            <li><a href="{{ url_for('ver_tabla', nombre=tabla) }}">{{ tabla }}</a></li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
